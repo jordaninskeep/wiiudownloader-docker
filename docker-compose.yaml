@@ -1,0 +1,12 @@
+services:
+  wiiudownloader:
+    build: .
+    container_name: wiiudownloader
+    ports:
+      - "100.115.214.54:14500:14500"
+    restart: unless-stopped
+    shm_size: "512m"
+    environment:
+      - DISPLAY=:100
+    volumes:
+      - /media/external/data/games:/data/games
